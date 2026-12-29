@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinf Davomati Ro'yxati</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --info: #0891b2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .top-bar {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .title-area h1 { margin: 0; font-size: 22px; color: var(--primary); }
+        .title-area p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+        
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        select, input[type="date"], input[type="text"] {
+            padding: 9px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+        select:focus, input:focus { border-color: var(--primary); }
+
+        button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-telegram { background: #0088cc; color: white; }
+        .btn-telegram:hover { background: #0077b5; }
+        .btn-excel { background: #15803d; color: white; }
+        .btn-excel:hover { background: #166534; }
+        .btn-outline { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
+        .btn-outline:hover { background: #e2e8f0; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-box .num { font-size: 26px; font-weight: 700; display: block; }
+        .stat-box .label { font-size: 13px; color: var(--muted); }
+
+        .action-bar {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .action-bar input { flex: 1; min-width: 200px; }
+
+        .card-table {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .table-header-tools {
+            padding: 12px 16px;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f8fafc; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+        tr:hover { background: #f8fafc; }
+
+        .status-group { display: flex; gap: 5px; flex-wrap: wrap; }
+        .st-btn {
+            padding: 6px 11px;
+            font-size: 13px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .st-btn.present.active { background: var(--success); color: white; border-color: var(--success); }
+        .st-btn.absent.active { background: var(--danger); color: white; border-color: var(--danger); }
+        .st-btn.late.active { background: var(--info); color: white; border-color: var(--info); }
+        .st-btn.excused.active { background: var(--warning); color: white; border-color: var(--warning); }
+
+        .note-input {
+            width: 100%;
+            min-width: 140px;
+            padding: 6px 10px;
+            font-size: 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .del-btn {
+            background: transparent;
+            color: #94a3b8;
+            padding: 6px;
+            font-size: 16px;
+        }
+        .del-btn:hover { color: var(--danger); background: #fee2e2; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <div class="title-area">
+            <h1>📋 Sinf Davomati Tizimi</h1>
+            <p>Kunlik davomatni belgilash, saqlash va hisobot olish</p>
+        </div>
+        <div class="controls">
+            <select id="classSelect" onchange="changeClass()"></select>
+            <button class="btn-outline" onclick="addNewClass()">+ Sinf</button>
+            <input type="date" id="dateInput" onchange="render()">
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="num" id="stTotal">0</span>
+            <span class="label">Jami o'quvchi</span>
+        </div>
+        <div class="stat-box">
+            <span class="num" id="stPresent" style="color: var(--success);">0</span>
+            <span class="label">Keldi</span>
+        </div>
+        <div class="stat-box">
+            <span class="num" id="stAbsent" style="color: var(--danger);">0</span>
+            <span class="label">Kelmadi</span>
+        </div>
+        <div class="stat-box">
+            <span class="num" id="stLate" style="color: var(--info);">0</span>
+            <span class="label">Kechikdi</span>
+        </div>
+        <div class="stat-box">
+            <span class="num" id="stExcused" style="color: var(--warning);">0</span>
+            <span class="label">Sababli</span>
+        </div>
+        <div class="stat-box">
+            <span class="num" id="stPercent" style="color: var(--primary);">0%</span>
+            <span class="label">Davomat %</span>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <input type="text" id="newStudentName" placeholder="Yangi o'quvchi F.I.SH ni yozing..." onkeypress="if(event.key==='Enter') addStudent()">
+        <button class="btn-primary" onclick="addStudent()">+ Ro'yxatga qo'shish</button>
+        <input type="text" id="searchInput" placeholder="🔍 Ism bo'yicha qidirish..." oninput="render()" style="max-width: 240px;">
+    </div>
+
+    <div class="card-table">
+        <div class="table-header-tools">
+            <div>
+                <button class="btn-outline" onclick="markAll('present')">✅ Hammani "Keldi" qilish</button>
+                <button class="btn-outline" onclick="clearDay()">🔄 Tozalash</button>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn-telegram" onclick="copyTelegramReport()">✈️ Telegramga nusxalash</button>
+                <button class="btn-excel" onclick="downloadExcel()">📥 Excel (CSV) yuklash</button>
+            </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 45px;">№</th>
+                        <th>O'quvchi F.I.SH</th>
+                        <th>Davomat holati</th>
+                        <th>Izoh / Sabab</th>
+                        <th style="width: 50px; text-align: center;">O'chirish</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    let db = JSON.parse(localStorage.getItem('sinf_davomat_db')) || {
+        classes: ["9-B sinf", "9-A sinf"],
+        currentClass: "9-B sinf",
+        students: {
+            "9-B sinf": [
+                { id: 101, name: "Raxmonjonov Javoxir" },
+                { id: 102, name: "Danyarova Durdona" },
+                { id: 103, name: "Abdumalikova Shoxista" }
+            ],
+            "9-A sinf": []
+        },
+        records: {}
+    };
+
+    const dateInput = document.getElementById('dateInput');
+    dateInput.valueAsDate = new Date();
+
+    function saveDB() {
+        localStorage.setItem('sinf_davomat_db', JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    function initClasses() {
